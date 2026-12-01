@@ -64,12 +64,45 @@ function move(e) {
 window.addEventListener("pointermove", move);
 window.addEventListener("mousemove", move);
 var c = document.getElementById("cases");
-for (var i = 0; i < 5; i++) {
-  c.insertAdjacentHTML(
-    "beforeend",
-    "<article class='case'><span class='cl'>illy</span><h3>From awareness to conversion on Amazon.</h3><p>Driving market share growth for illy with an Amazon-first marketing plan.</p><a class='vc' href='case-study.html'>View case <svg viewBox='0 0 56 24' fill='none' stroke='currentColor' stroke-width='1.3'><path d='M0 12h54M44 2l10 10-10 10'/></svg></a></article>",
-  );
-}
+var projects = [
+  {
+    client: "Sherwin Williams",
+    title: "Using creativity to bring awareness",
+    desc: "You want the best paint for summer, but it's hot and don't want to ruin your project",
+    link: "sherwin-williams.html",
+    image: "assets/images/sherrin-williams-cover.png",
+  },
+  {
+    client: "The Vibe Mocktails",
+    title: "Creating a system to stay sustainable",
+    desc: "Cool drinks, but how do we keep students in a college town coming back?",
+    link: "vibe-mocktails.html",
+    image: "assets/images/case-study.jpg",
+  },
+  {
+    client: "Smuckers",
+    title: "Delicious new ideas",
+    desc: "We want to continue to create new product lines to promote this brand!",
+    link: "smuckers.html",
+    image: "assets/images/smuckers-cover.png",
+  },
+];
+projects.forEach(function (p) {
+  var article = document.createElement("article");
+  article.className = "case";
+  article.style.setProperty("--bg-image", "url('" + p.image + "')");
+  article.innerHTML =
+    "<span class='cl'>" +
+    p.client +
+    "</span><h3>" +
+    p.title +
+    "</h3><p>" +
+    p.desc +
+    "</p><a class='vc' href='" +
+    p.link +
+    "'>View case <svg viewBox='0 0 56 24' fill='none' stroke='currentColor' stroke-width='1.3'><path d='M0 12h54M44 2l10 10-10 10'/></svg></a>";
+  c.appendChild(article);
+});
 
 var el = document.querySelector(".ef.l"),
   er = document.querySelector(".ef.r");
