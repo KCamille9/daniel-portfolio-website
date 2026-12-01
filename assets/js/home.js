@@ -92,6 +92,11 @@ projects.forEach(function (p) {
   article.className = "case";
   article.style.setProperty("--bg-image", "url('" + p.image + "')");
   article.innerHTML =
+    "<img src='" +
+    p.image +
+    "' alt='" +
+    p.client +
+    "' class='case-bg'>" +
     "<span class='cl'>" +
     p.client +
     "</span><h3>" +

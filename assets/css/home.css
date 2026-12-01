@@ -662,6 +662,19 @@ html.menu-open {
   isolation: isolate;
   background: #111;
 }
+.case-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.case:hover .case-bg {
+  transform: scale(1.1);
+}
 .case::before {
   content: "";
   position: absolute;
