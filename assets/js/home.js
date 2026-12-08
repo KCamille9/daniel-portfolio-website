@@ -2,6 +2,7 @@ var skills = [
   [
     "Social Media Strategy",
     "Let's start building engagement and figuring out how to create a community.",
+    "chat_transparent.gif",
     "Content Creation",
     "Reels",
     "Engaging Stories",
@@ -9,6 +10,7 @@ var skills = [
   [
     "Competitive Analysis",
     "What are your rivals up to? Let's dive into how to win!",
+    "competitive-analysis-transparent.gif",
     "SWOT Analysis",
     "Risks",
     "Positioning",
@@ -16,6 +18,7 @@ var skills = [
   [
     "Brand Identity",
     "Your company, the values, how it's presented to the world.",
+    "brand-identity.gif",
     "Ideas and Exploration",
     "Diferentiation",
     "Adaptability",
@@ -23,6 +26,7 @@ var skills = [
   [
     "Market Research",
     "Use information from the audience to save costs and make informed decisions.",
+    "market-research.gif",
     "Surveys",
     "Interviews",
     "Marketing Analysis",
@@ -34,13 +38,15 @@ skills.forEach(function (s, i) {
   d.className = "scard";
   d.style.setProperty("--i", i);
   d.innerHTML =
-    "<div class='sp'><img src='assets/images/chat_transparent.gif' alt=''></div><div class='sc'><h3>" +
+    "<div class='sp'><img src='assets/images/" +
+    s[2] +
+    "' alt=''></div><div class='sc'><h3>" +
     s[0] +
     "</h3><p>" +
     s[1] +
     "</p><ul>" +
     s
-      .slice(2)
+      .slice(3)
       .map(function (x) {
         return "<li>" + x + "</li>";
       })
