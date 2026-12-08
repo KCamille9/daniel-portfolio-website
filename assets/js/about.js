@@ -24,8 +24,8 @@ document.documentElement.addEventListener("mouseleave",function(){d.style.opacit
 
 (function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.25});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)})})();
 
-(function(){var z=10,tip=document.getElementById("tip");document.querySelectorAll(".pic").forEach(function(p){var sx=0,sy=0,ox=0,oy=0,on=false;
-p.addEventListener("pointerdown",function(e){on=true;sx=e.clientX;sy=e.clientY;p.classList.add("drag");p.style.setProperty("--z",++z);try{p.setPointerCapture(e.pointerId)}catch(_){}if(tip)tip.classList.add("off")});
+(function(){var z=10;document.querySelectorAll(".pic").forEach(function(p){var sx=0,sy=0,ox=0,oy=0,on=false;
+p.addEventListener("pointerdown",function(e){on=true;sx=e.clientX;sy=e.clientY;p.classList.add("drag");p.style.setProperty("--z",++z);try{p.setPointerCapture(e.pointerId)}catch(_){}});
 p.addEventListener("pointermove",function(e){if(!on)return;p.style.setProperty("--dx",(ox+e.clientX-sx)+"px");p.style.setProperty("--dy",(oy+e.clientY-sy)+"px")});
 function up(e){if(!on)return;on=false;ox+=e.clientX-sx;oy+=e.clientY-sy;p.classList.remove("drag")}
 p.addEventListener("pointerup",up);p.addEventListener("pointercancel",up)})})();

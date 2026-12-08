@@ -61,12 +61,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 .table{position:relative;max-width:1000px;height:clamp(480px,64vw,680px);margin:0 auto}
 .pic{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--a);z-index:var(--z,1);transform:translate(var(--dx,0px),var(--dy,0px)) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.8,.2,1);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;display:grid;place-items:center;text-align:center;font:700 12px "Space Grotesk",sans-serif;background:#ccc;color:#444}
 .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;pointer-events:none}.pic small{display:block;font-weight:500;margin-top:4px;opacity:.8}
+.pic img.wedding-photo{object-position:30% center}.pic img.skating-photo{object-position:72% center}
 .pic:hover{transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--r)*.3)) scale(1.03)}.pic.drag{transition:none;cursor:grabbing;transform:translate(var(--dx,0px),var(--dy,0px)) rotate(calc(var(--r) + 3deg)) scale(1.05)}
 .pic.dk{background:#111;color:#fff}.pic.rd{background:var(--red);color:#fff}.pic.gy{background:#bfbfbf}
 .p1{--x:38%;--y:24%;--w:24%;--a:4/5;--r:-4deg;--z:4;--d:.05s}.p2{--x:63%;--y:38%;--w:18%;--a:4/5;--r:7deg;--z:3;--d:.8s}.p3{--x:14%;--y:40%;--w:19%;--a:1/1;--r:-8deg;--z:2;--d:.35s}.p4{--x:66%;--y:2%;--w:21%;--a:5/4;--r:5deg;--z:2;--d:.65s}.p5{--x:12%;--y:4%;--w:18%;--a:4/5;--r:-6deg;--z:2;--d:.2s}.p6{--x:36%;--y:66%;--w:22%;--a:5/4;--r:3deg;--z:2;--d:.95s}.p7{--x:40%;--y:2%;--w:16%;--a:1/1;--r:-3deg;--z:2;--d:.5s}.p8{--x:82%;--y:62%;--w:15%;--a:4/5;--r:-6deg;--z:2;--d:1.1s}.pic.tn{background:#e6d5bd;color:#5a4630}
 @media (prefers-reduced-motion:no-preference){.js .pic{animation:pop .8s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:var(--d)}}
 @keyframes pop{0%{opacity:0;transform:scale(.4) rotate(calc(var(--r) - 16deg))}65%{opacity:1;transform:scale(1.08) rotate(var(--r))}100%{opacity:1;transform:scale(1) rotate(var(--r))}}
-.tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);margin:0;font:italic 400 19px "Instrument Serif",Georgia,serif;color:var(--muted);white-space:normal;text-align:center;width:90%;transition:opacity .4s}.tip.off{opacity:0}
+.tip{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);margin:0;font:italic 400 14px "Instrument Serif",Georgia,serif;color:var(--muted);white-space:normal;text-align:center;width:90%}
 @media (prefers-reduced-motion:reduce){.pic{transition:none}}
 .dice{width:128px;height:120px;background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
 .die{position:relative;width:76px;height:76px;margin-top:16px;isolation:isolate}.die::before{content:"";position:absolute;inset:0;border:6px solid #3cc;border-radius:14px;transform:translate(16px,-16px);z-index:-1}
