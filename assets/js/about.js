@@ -2,7 +2,14 @@ document.documentElement.classList.add("js");
 var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 document.getElementById("chips").innerHTML=["Adobe InDesign","Illustrator","Photoshop","WordPress","Elementor","Google Analytics","Meta Ads","TikTok"].map(function(x){return"<span class='tool'>"+x+"</span>"}).join("");
-var F=["I once rewrote a headline 47 times. The first version won.","I can’t walk past a billboard without critiquing the kerning.","My favorite brief is the one that starts with “we’re not sure what we want.”","I’ve never met a spreadsheet I couldn’t make prettier.","I read the comments so you don’t have to.","If it doesn’t fit on a sticky note, it’s not a strategy yet."];
+var F=[
+  "I’m more of a dog person, but I’ve learned to love cats too. I was once severely allergic, and my wife is a cat person.",
+  "My favorite games include Batman Arkham City, Sonic Adventure 2, Super Smash Bros. Melee, Ocarina of Time, and Modern Warfare 2.",
+  "I’ve always enjoyed ice skating, but I didn’t start practicing until college.",
+  "I’m originally from New Jersey and have always loved the East Coast. I’d love to live there in the future, especially in Virginia or the Carolinas. My favorite thing about New Jersey is the food.",
+  "My dream vacation is to Japan or South Korea.",
+  "Daredevil is my favorite show, and it inspired me to want to practice gymnastics in the future."
+];
 var P={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]},T={1:[0,0],6:[0,180],2:[0,-90],5:[0,90],3:[-90,0],4:[90,0]};
 var pips=document.getElementById("pips"),dice=document.getElementById("dice"),fe=document.getElementById("fact"),hint=document.getElementById("hint"),cur=0,busy=false;
 function show(n){pips.innerHTML=P[n].map(function(p){return'<i class="pip" style="grid-row:'+Math.ceil(p/3)+';grid-column:'+((p-1)%3+1)+'"></i>'}).join("")}
