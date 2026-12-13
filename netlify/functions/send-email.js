@@ -1,7 +1,15 @@
 const escapeHtml = (s = "") =>
-  String(s).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  }[c]));
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[c],
+  );
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
@@ -15,7 +23,7 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: "Invalid request" };
   }
 
-  const { name, email, message } = data;
+  const { name, email, promoting, message } = data;
   if (!name || !email || !message) {
     return { statusCode: 400, body: "Missing fields" };
   }
@@ -27,13 +35,14 @@ exports.handler = async (event) => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Portfolio Form <forms@danielsalazarmarketing.com>", // change to your verified domain
-      to: ["kcamillealvarado@gmail.com"],                     // change to your inbox
+      from: "Portfolio Form <forms@danielsalazarmarketing>", // change to your verified domain
+      to: ["kcamillealvarado@gmail.com"], // your inbox
       reply_to: email,
-      subject: `New portfolio inquiry from ${name}`,
+      subject: `New inquiry from ${name}`,
       html: `
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Promoting:</strong> ${escapeHtml(promoting)}</p>
         <p><strong>Message:</strong><br>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
       `,
     }),
