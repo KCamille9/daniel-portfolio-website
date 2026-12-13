@@ -35,7 +35,7 @@ exports.handler = async (event) => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: "Portfolio Form <forms@danielsalazarmarketing>", // change to your verified domain
+      from: "Portfolio Form <forms@danielsalazarmarketing.com>", // change to your verified domain
       to: ["kcamillealvarado@gmail.com"], // your inbox
       reply_to: email,
       subject: `New inquiry from ${name}`,
