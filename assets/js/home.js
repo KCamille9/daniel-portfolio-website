@@ -299,3 +299,38 @@ fitBig();
     if (innerWidth > 820) set(false);
   });
 })();
+
+(() => {
+  const form = document.querySelector("#contact-form");
+  const status = document.querySelector("#form-status");
+  if (!form) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector("button");
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Sending…";
+    status.textContent = "";
+
+    const payload = Object.fromEntries(new FormData(form));
+
+    try {
+      const res = await fetch("/.netlify/functions/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error("Request failed");
+      form.reset();
+      status.textContent =
+        "Thanks! I'll get back to you within one business day.";
+    } catch {
+      status.textContent =
+        "Something went wrong. Please email me directly instead.";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+})();

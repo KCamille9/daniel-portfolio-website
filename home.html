@@ -169,19 +169,15 @@
             Connect on LinkedIn</a
           >
         </div>
-        <form
-          action="mailto:salazard789@gmail.com"
-          method="post"
-          enctype="text/plain"
-        >
+        <form id="contact-form">
           <div class="row2">
             <div>
-              <label for="n">Your name</label
-              ><input id="n" name="name" placeholder="Jordan Rivera" />
+              <label for="n">Your name</label>
+              <input id="n" name="name" placeholder="Jordan Rivera" />
             </div>
             <div>
-              <label for="e">Email address</label
-              ><input
+              <label for="e">Email address</label>
+              <input
                 id="e"
                 name="email"
                 type="email"
@@ -192,38 +188,47 @@
           <fieldset>
             <legend>What are we promoting?</legend>
             <div class="chips">
-              <label class="chip"
-                ><input
+              <label class="chip">
+                <input
                   type="radio"
                   name="promoting"
                   value="Local Business Growth"
                   checked
-                /><span>Local Business Growth</span></label
-              ><label class="chip"
-                ><input
+                />
+                <span>Local Business Growth</span>
+              </label>
+              <label class="chip">
+                <input
                   type="radio"
                   name="promoting"
                   value="Event or Launch Promotion"
-                /><span>Event or Launch Promotion</span></label
-              ><label class="chip"
-                ><input
+                />
+                <span>Event or Launch Promotion</span>
+              </label>
+              <label class="chip">
+                <input
                   type="radio"
                   name="promoting"
                   value="Product Launch Campaign"
-                /><span>Product Launch Campaign</span></label
-              ><label class="chip"
-                ><input
+                />
+                <span>Product Launch Campaign</span>
+              </label>
+              <label class="chip">
+                <input
                   type="radio"
                   name="promoting"
                   value="Brand &amp; Digital Strategy"
-                /><span>Brand &amp; Digital Strategy</span></label
-              ><label class="chip"
-                ><input
+                />
+                <span>Brand &amp; Digital Strategy</span>
+              </label>
+              <label class="chip">
+                <input
                   type="radio"
                   name="promoting"
                   value="Paid Social &amp; Search Ads"
-                /><span>Paid Social &amp; Search Ads</span></label
-              >
+                />
+                <span>Paid Social &amp; Search Ads</span>
+              </label>
             </div>
           </fieldset>
           <label for="m">What’s the goal or big dream?</label>
@@ -233,6 +238,7 @@
             placeholder="Tell me a bit about your business, event date, or what you want people to notice…"
           ></textarea>
           <button>Let’s talk growth →</button>
+          <p id="form-status" role="status"></p>
         </form>
       </div>
       <div class="big wide"><span>Daniel Salazar</span></div>
